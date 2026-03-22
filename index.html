@@ -13,9 +13,21 @@
 
     <p>Descreva o que imagina e deixe a mágica acontecer</p>
 
-    <textarea rows="3" placeholder="Ex: Bola azul quicando."></textarea>
+    <textarea id="prompt_box" rows="3" placeholder="Ex: Bola azul quicando."></textarea>
 
-    <button>Gerar CSS ⚡</button>
+    <button id="generate_button">Gerar CSS ⚡</button>
+
+    <div id="code_result">
+        <div class="box">
+            <h2>Código</h2>
+            <pre><p id="code_box"></p></pre>
+        </div>
+
+        <div class="box">
+            <h2>Preview</h2>
+            <iframe id="code_preview"></iframe>
+        </div>
+    </div>
 
     <script src="scripts.js"></script>
 </body>

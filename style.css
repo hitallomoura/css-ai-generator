@@ -6,9 +6,9 @@
 
 body {
     --primary-color: #22c55e;
-    --secondary-color: #27272a;
+    --secondary-color: #1b1b1b;
     --primary-text-color: #f2f2f2;
-    --secondary-text-color: #ebebeb;
+    --secondary-text-color: #5b5b5b;
     background-color: #141414;
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
@@ -45,7 +45,7 @@ textarea {
     padding: 16px;
     border-radius: 10px;
     background-color: var(--secondary-color);
-    color: var(--secondary-text-color);
+    color: var(--primary-text-color);
     border: 1px solid var(--primary-color);
     outline: none;
     margin-top: 20px;
@@ -63,4 +63,50 @@ button {
     padding: 15px;
     cursor: pointer;
     margin-top: 10px;
+}
+
+/* Escondido por padrão, será exibido quando o código for gerado */
+#code_result {
+    display: none;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 40px;
+    justify-content: center;
+}
+
+#code_result #code_box {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-y: auto;
+    color: var(--primary-color);
+    height: 450px;
+    width: 100%;
+}
+
+#code_result #code_preview {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    height: 450px;
+    overflow: auto;
+    width: 100%;
+}
+
+#code_result>.box {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 50%;
+}
+
+#code_result>.box>h2 {
+    color: var(--secondary-text-color);
+    text-transform: uppercase;
+    font-size: 16px;
+    margin-bottom: 5px;
+    font-weight: 900;
 }
