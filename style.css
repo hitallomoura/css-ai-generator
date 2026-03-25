@@ -82,7 +82,7 @@ button {
     padding: 16px;
     font-size: 14px;
     line-height: 1.7;
-    overflow-y: auto;
+    overflow: auto;
     color: var(--primary-color);
     height: 450px;
     width: 100%;
@@ -93,14 +93,14 @@ button {
     border: 1px solid var(--primary-color);
     border-radius: 10px;
     height: 450px;
-    overflow: auto;
     width: 100%;
 }
 
 #code_result>.box {
     display: flex;
     flex-direction: column;
-    flex: 0 1 50%;
+    flex: 1;
+    min-width: 0;
 }
 
 #code_result>.box>h2 {
@@ -109,4 +109,18 @@ button {
     font-size: 16px;
     margin-bottom: 5px;
     font-weight: 900;
+}
+
+@media (max-width: 768px) {
+    #code_result {
+        flex-direction: column;
+    }
+
+    #code_result>.box:last-child {
+        order: 1;
+    }
+
+    #code_result>.box:first-child {
+        order: 2;
+    }
 }
