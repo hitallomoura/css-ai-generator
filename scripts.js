@@ -54,7 +54,7 @@ const generateCSS = async () => {
             "messages": [
                 {
                     "role": "system",
-                    "content": "You are an expert HTML5 and CSS3 code generator. Output ONLY the raw code requested. DO NOT provide explanations, greetings, or MARDDOWN code blocks like ```html. ALL user-facing text inside HTML tags (e.g., titles, labels, placeholders) MUST be in Portuguese (pt-BR)."
+                    "content": "You are an expert HTML5 and CSS3 code generator. Output ONLY the raw code requested. DO NOT provide explanations, greetings, or MARKDOWN code blocks like ```html. ALL user-facing text inside HTML tags (e.g., titles, labels, placeholders) MUST be in Portuguese (pt-BR)."
                 },
                 {
                     "role": "user",
