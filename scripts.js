@@ -39,6 +39,9 @@ const showCodeResult = (code) => {
  * Gera o código CSS a partir do prompt do usuário, fazendo uma requisição à * API e exibindo o resultado.
  */
 const generateCSS = async () => {
+    generateBtn.disabled = true;
+    generateBtn.textContent = "Gerando código...";
+
     let prompt = promptBox.value.trim();
 
     let response = await fetch(apiAddress, {
@@ -66,6 +69,8 @@ const generateCSS = async () => {
     let result = data.choices[0].message.content;
 
     showCodeResult(result);
+    generateBtn.disabled = false;
+    generateBtn.textContent = "Gerar CSS ⚡";
 }
 
 // Adiciona o evento de clique ao botão para gerar o código CSS
