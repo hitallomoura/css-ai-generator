@@ -12,11 +12,9 @@ body {
     --btn-hover: #16a34a;
     background-color: #141414;
     font-family: Arial, Helvetica, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 40px;
-    min-height: 100vh;
+    --alert-color: #e68d0f;
+    --error-color: #e60f0f;
+
 }
 
 body[light-theme] {
@@ -24,6 +22,15 @@ body[light-theme] {
     --secondary-color: #c5c5c5;
     --primary-text-color: #2d2d2d;
     --secondary-text-color: #49494d;
+}
+
+main {
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+    min-height: 100vh;
 }
 
 h1 {
@@ -35,7 +42,7 @@ p {
     margin-top: 5px;
 }
 
-span {
+h1>span {
     color: var(--primary-color);
 }
 
@@ -125,6 +132,85 @@ textarea {
     margin-bottom: 5px;
     font-weight: 900;
 }
+
+#toast_box {
+    max-height: 220px;
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 20px;
+    z-index: 100;
+}
+
+.toast {
+    position: relative;
+    min-width: 300px;
+    max-width: 500px;
+    height: 60px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    padding: 0 20px;
+    font-weight: 500;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    color: var(--primary-text-color);
+    background-color: var(--primary-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transform: translateX(100%);
+    animation: slideIn 0.5s linear forwards;
+    flex-shrink: 0;
+}
+
+.toast>img {
+    width: 28px;
+    height: 28px;
+    margin-right: 20px;
+}
+
+.toast:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    animation: progressBar 3s linear forwards;
+}
+
+.toast.alert {
+    background-color: var(--alert-color);
+}
+
+.toast.error {
+    background-color: var(--error-color);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes progressBar {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0;
+    }
+}
+
 
 @media (max-width: 768px) {
     #code_result {

@@ -9,27 +9,33 @@
 </head>
 
 <body>
-    <h1>Gerador de <span>CSS com IA⚡</span></h1>
+    <main>
+        <h1>Gerador de <span>CSS com IA⚡</span></h1>
 
-    <p>Descreva o que imagina e deixe a mágica acontecer</p>
+        <p>Descreva o que imagina e deixe a mágica acontecer</p>
 
-    <textarea id="prompt_box" rows="3" placeholder="Ex: Bola azul quicando."></textarea>
+        <textarea id="prompt_box" rows="3" placeholder="Ex: Bola azul quicando."></textarea>
 
-    <button id="generate_button">Gerar CSS ⚡</button>
+        <button id="generate_button">Gerar CSS ⚡</button>
 
-    <div id="code_result">
-        <div class="box">
-            <h2>Código</h2>
-            <pre><p id="code_box"></p></pre>
+        <div id="code_result">
+            <div class="box">
+                <h2>Código</h2>
+                <pre><p id="code_box"></p></pre>
+            </div>
+
+            <div class="box">
+                <h2>Preview</h2>
+                <iframe id="code_preview"></iframe>
+            </div>
         </div>
 
-        <div class="box">
-            <h2>Preview</h2>
-            <iframe id="code_preview"></iframe>
-        </div>
-    </div>
+        <div id="toast_box">
 
-    <script src="scripts.js"></script>
+        </div>
+
+        <script src="scripts.js"></script>
+    </main>
 </body>
 
 </html>
