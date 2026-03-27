@@ -135,7 +135,7 @@ textarea {
 
 #toast_box {
     max-height: 220px;
-    position: absolute;
+    position: fixed;
     bottom: 30px;
     right: 30px;
     overflow: hidden;
@@ -223,5 +223,9 @@ textarea {
 
     #code_result>.box:first-child {
         order: 2;
+    }
+
+    .toast {
+        max-width: 80vw;
     }
 }

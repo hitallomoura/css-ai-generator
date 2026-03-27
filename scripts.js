@@ -1,6 +1,5 @@
 // Configurações da API
-const apiKey = "";
-const apiAddress = "https://api.groq.com/openai/v1/chat/completions";
+const apiAddress = "/api/gerar";
 
 // Elementos do DOM
 const generateBtn = document.getElementById('generate_button');
@@ -11,6 +10,11 @@ const codeResultDiv = document.getElementById
     ("code_result");
 const toastBox = document.getElementById("toast_box");
 
+/**
+ * Exibe uma notificação (toast) para o usuário, com mensagens de sucesso, alerta ou erro.
+ * @param {String} message 
+ * @param {String} type 
+ */
 const showToast = (message, type = "success") => {
     const toast = document.createElement("div");
     toast.classList.add("toast", type !== "success" ? type : null);
@@ -78,23 +82,12 @@ const generateCSS = async () => {
         let response = await fetch(apiAddress, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${apiKey}`
+                "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": "You are an expert HTML5 and CSS3 code generator. Output ONLY the raw code requested. DO NOT provide explanations, greetings, or MARKDOWN code blocks like ```html. ALL user-facing text inside HTML tags (e.g., titles, labels, placeholders) MUST be in Portuguese (pt-BR)."
-                    },
-                    {
-                        "role": "user",
-                        "content": prompt
-                    }
-                ],
-                "model": "llama-3.3-70b-versatile"
+                prompt: prompt
             })
-        })
+        });
 
         if (!response.ok) {
             if (response.status === 429) {
