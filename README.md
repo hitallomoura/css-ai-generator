@@ -4,7 +4,7 @@ Um gerador interativo de código HTML e CSS alimentado por Inteligência Artific
 
 🟢 **Live Demo:** [Clique aqui para testar a aplicação](https://css-ai-generator.vercel.app/)
 
-![Gerador de CSS com IA](image.png)
+![Gerador de CSS com IA](.github/preview.png)
 
 ## 🎯 O Projeto
 Este projeto foi desenvolvido para consolidar conhecimentos avançados em consumo de APIs assíncronas e  manipulação de DOM.
@@ -29,5 +29,23 @@ Para garantir segurança e performance, os seguintes desafios arquiteturais fora
 Como o projeto utiliza **Vercel Serverless Functions** para proteger a chave da API, não é possível rodá-lo usando servidores estáticos comuns (como o Live Server). É necessário simular o ambiente da Vercel.
 
 1. Clone este repositório:
-   ```bash
-   git clone https://github.com/hitallomoura/css-ai-generator.git
+    ```bash
+    git clone https://github.com/hitallomoura/css-ai-generator.git
+    ```
+
+2. Instale o Vercel CLI (caso não tenha):
+    ```bash
+    npm i -g vercel
+    ```
+
+3. Crie um arquivo .env na raiz do projeto e insira sua chave da API da Groq:
+    ```bash
+    GROQ_API_KEY=sua_chave_aqui
+    ```
+
+4. Inicie o ambiente de desenvolvimento local da Vercel:
+    ```bash
+    npx vercel dev
+    ```
+
+5. Acesse http://localhost:3000 no seu navegador.
