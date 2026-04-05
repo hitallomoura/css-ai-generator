@@ -9,6 +9,16 @@ const codePreview = document.getElementById('code_preview');
 const codeResultDiv = document.getElementById
     ("code_result");
 const toastBox = document.getElementById("toast_box");
+const changeThemeBtn = document.getElementById("change_theme");
+
+/**
+ * Alterna entre os temas claro e escuro, atualizando a classe do body e o ícone do botão de troca de tema.
+ */
+const changeTheme = () => {
+    document.body.classList.toggle("light_theme");
+    let isLight = document.body.classList.contains("light_theme");
+    changeThemeBtn.src = isLight ? "assets/moon-icon.svg" : "assets/sun-icon.svg";
+}
 
 /**
  * Exibe uma notificação (toast) para o usuário, com mensagens de sucesso, alerta ou erro.
@@ -116,3 +126,5 @@ const generateCSS = async () => {
 // Adiciona o evento de clique ao botão para gerar o código CSS
 generateBtn.addEventListener("click", generateCSS);
 
+// Função para alternar entre temas claro e escuro
+changeThemeBtn.addEventListener("click", changeTheme);

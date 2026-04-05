@@ -17,8 +17,8 @@ body {
 
 }
 
-body[light-theme] {
-    background-color: #f6f6f6;
+body.light_theme {
+    background-color: #e3e3e3;
     --secondary-color: #c5c5c5;
     --primary-text-color: #2d2d2d;
     --secondary-text-color: #49494d;
@@ -189,6 +189,35 @@ textarea {
 
 .toast.error {
     background-color: var(--error-color);
+}
+
+#change_theme {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    padding: 4px;
+    z-index: 100;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.light_theme #change_theme {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+#change_theme:hover {
+    transform: scale(1.05);
+    transform: rotate(45deg);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.light_theme #change_theme:hover {
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 @keyframes slideIn {
